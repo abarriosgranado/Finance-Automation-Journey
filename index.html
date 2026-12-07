@@ -2832,9 +2832,71 @@ const areas = [
     struggles: [
       {
         pain: "Manual accounting consolidation",
-        opportunity: "Automated financial consolidation process",
-        use_case: "Consolidate entity trial balances, intercompany eliminations, currency translation, ownership adjustments and group reporting packs in a controlled workflow.",
-        impact: "Faster group close, fewer consolidation errors and better traceability from local accounts to consolidated financial statements."
+        manualDescription: [
+          "A group close starts with information from different entities, accounting systems and charts of accounts. Finance needs to check that intercompany positions agree, investigate differences and translate local account codes into the group reporting structure.",
+          "When these steps are managed through separate spreadsheets, the same balances are copied, compared and mapped repeatedly. Missing correspondences, inconsistent column layouts and unresolved differences make the close slower and harder to trace.",
+          "I have built two complementary projects to address these tasks: IC Reconciliation for comparing intercompany positions and reviewing exceptions, and IC Consolidation for mapping local trial balances to group accounts and preparing a validated Journal. They are separate tools, not an automatically connected consolidation platform."
+        ],
+        technologyTools: [
+          "IC Reconciliation has a public browser-based application hosted on GitHub Pages. It starts with fictitious data and supports CSV imports, company settings, column mappings, reconciliation runs and history exports. Public-demo changes stay in the browser's local storage rather than being uploaded to a server.",
+          "IC Consolidation uses Python and FastAPI, with a public demo hosted on Render. It supports Excel and CSV trial balances, local-to-group account mappings, validation and CSV Journal downloads. The demo keeps each visitor's files and mappings in an isolated, temporary memory session.",
+          "Both projects are available on GitHub. They do not connect directly to an ERP or post accounting entries. The public demos are intended for test data."
+        ],
+        automationOpportunity: [
+          "Use IC Reconciliation to import entity data, align column layouts, run intercompany comparisons and focus the review on exceptions. Company, currency, tolerance and exchange-rate settings support a consistent comparison process.",
+          "Use IC Consolidation to import a local trial balance, select its columns and apply an account-mapping profile. When an account has no group correspondence, the user can complete the mapping and regenerate the Journal. Download CSV remains visible and becomes available when the Journal passes validation.",
+          "Together, these projects demonstrate two building blocks of the group close: intercompany reconciliation and preparation of group-account journals. Automated elimination entries, ownership adjustments and consolidated financial statements remain outside their current scope."
+        ],
+        expectedImpact: [
+          "Reduce repetitive comparison and account-mapping work, with more time available to investigate differences and review accounting treatment.",
+          "Make unmapped accounts, unbalanced entries and intercompany exceptions visible before preparing data for the next stage of the close.",
+          "Provide a repeatable workflow with reviewable results and downloadable outputs. These are expected benefits of the prototypes, not measured production savings."
+        ],
+        opportunity: "Intercompany reconciliation and local-to-group Journal preparation",
+        use_case: "Review intercompany differences with IC Reconciliation, and map local trial balances into validated group-account journals with IC Consolidation.",
+        impact: "Less repetitive spreadsheet work, clearer exception review and better traceability during group-close preparation.",
+        outputsExamples: [
+          {
+            label: "<span class=\"output-page-highlight\">IC RECONCILIATION</span>",
+            anchor: "accounting-ic-reconciliation",
+            locked: false,
+            description: "Compare intercompany positions, investigate exceptions and export reconciliation history."
+          },
+          {
+            label: "<span class=\"output-page-highlight\">IC CONSOLIDATION</span>",
+            anchor: "accounting-ic-consolidation",
+            locked: false,
+            description: "Import Excel/CSV trial balances, map local accounts to group accounts and download a validated Journal."
+          }
+        ],
+        outputPages: [
+          {
+            id: "accounting-ic-reconciliation",
+            title: "IC RECONCILIATION",
+            paragraphs: [
+              "IC Reconciliation brings intercompany review into one workflow: Dashboard, Imports, Exceptions, History, Mappings and Settings. Import CSV files by company, configure column mappings and run reconciliations to identify differences that need investigation.",
+              "The public demo starts with fictitious companies and transactions. Users can review differences by reference, configure currencies and tolerances, and export reconciliation history. Current mappings align input columns; they do not replace a group chart-of-accounts mapping.",
+              "The web version runs in the browser and saves changes in local browser storage. Clearing that storage removes the changes. It supports CSV rather than Excel or PDF, and it has no direct ERP connection."
+            ],
+            downloads: [
+              { type: "app", label: "Open IC Reconciliation", description: "Interactive intercompany reconciliation demo.", href: "https://abarriosgranado.github.io/ic-reconciliation/", badge: "Live demo" },
+              { label: "View IC Reconciliation on GitHub", href: "https://github.com/abarriosgranado/ic-reconciliation" }
+            ]
+          },
+          {
+            id: "accounting-ic-consolidation",
+            title: "IC CONSOLIDATION",
+            paragraphs: [
+              "IC Consolidation follows four steps through Import, Journal, History and Mapping. Upload an Excel or CSV trial balance, identify the account and amount columns, and apply a profile that maps local accounts to group accounts.",
+              "New accounts without a correspondence are flagged so the user can complete the mapping and regenerate the Journal. Debits and credits are checked before the CSV download is enabled. History allows the user to review runs and download their original inputs and valid Journals within the session.",
+              "The Render demo uses isolated, temporary sessions with data kept in memory for approximately 30 minutes or until the service restarts. Use test data; the demo limits each request to 900 KB. The CSV is a generic Journal format that must be adapted and reviewed before ERP import. The tool does not calculate intercompany eliminations, currency translation or ownership adjustments, and does not post entries."
+            ],
+            downloads: [
+              { type: "app", label: "Open IC Consolidation", description: "Complete trial-balance mapping and Journal preparation demo.", href: "https://ic-consolidation.onrender.com/", badge: "Live demo" },
+              { label: "View IC Consolidation on GitHub", href: "https://github.com/abarriosgranado/ic-consolidation" }
+            ]
+          }
+        ]
       },
       {
         pain: "Manual investment case preparation",
@@ -2968,6 +3030,7 @@ let currentPainIndex = null;
 const suggestionFormUrl = "https://forms.gle/s9uxNy8Vasj1ska27";
 
 const unlockedManualStruggles = new Set([
+  "Manual accounting consolidation",
   "Limited visibility into finance team wellbeing",
   "Limited team knowledge sharing",
   "Poor and inconsistent finance onboarding",
